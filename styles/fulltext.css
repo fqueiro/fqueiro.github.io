@@ -1,0 +1,84 @@
+/* Full-text pages (fulltext/<id>.html), on top of site.css: the paper's headings, figures, tables, notes and references in the site's column. */
+
+.fulltext .back { margin: 0 0 1.5em; font-size: 0.94em; }
+.fulltext h1 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin-bottom: 0.3em; }
+.ft-authors { margin: 0 0 0.6em; color: var(--muted); }
+.ft-links { font-size: 0.94em; }
+
+/* The paper's headings: sections (h2) ruled as on the home page, subsections (h3), unnumbered subsubsections (h4, italic as in AEA style), run-in headings (h5). */
+.fulltext h2 { font-size: 1.3rem; margin: 2.6em 0 0.8em; }
+.fulltext h3 { font-size: 1.1rem; margin: 2.1em 0 0.6em; }
+.fulltext h4 { font-size: 1rem; font-style: italic; font-weight: 600; margin: 1.8em 0 0.5em; }
+.fulltext h5 { font-size: 1rem; font-weight: 600; margin: 1.5em 0 0.3em; }
+
+/* The abstract, set apart from the paper by a rule. */
+.ft-abstract { margin: 1.6em 0 2.4em; padding-bottom: 1.4em; border-bottom: 1px solid var(--muted); }
+.ft-abstract h2 { font-size: 1rem; border: 0; margin: 0 0 0.4em; padding: 0; }
+.ft-abstract p { margin: 0 0 0.6em; }
+
+/* Figures: the caption above, then the image, then the notes in small type, as in the PDF. Images on white, so dark-mode readers can read the axes. */
+.fulltext figure { margin: 2em 0; display: flex; flex-direction: column; }
+.fulltext figure > figcaption { order: -1; margin: 0 0 0.6em; font-weight: 600; font-size: 0.95em; color: var(--ink); }
+.fulltext figure figure { margin: 0.8em 0; }
+.fulltext figure figure > figcaption { font-weight: 500; font-size: 0.9em; color: var(--muted); }
+.fulltext img { max-width: 100%; height: auto; display: block; margin: 0 auto; background: #fff; }
+@media (prefers-color-scheme: dark) { .fulltext img { border-radius: 4px; } }
+/* Three or more panels: a two-column grid on wide screens, wider than the text, centred on it. */
+@media (min-width: 760px) {
+  .fulltext figure:has(> figure:nth-of-type(3)) {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.5em;
+    width: min(900px, calc(100vw - 2rem)); position: relative; left: 50%; transform: translateX(-50%);
+  }
+  .fulltext figure:has(> figure:nth-of-type(3)) > :not(figure) { grid-column: 1 / -1; }
+}
+/* A panel with no caption (a legend) spans the figure's width, at the size its source gives it. */
+.fulltext figure > figure:not(:has(> figcaption)) { grid-column: 1 / -1; }
+/* On a phone every figure takes the full width (a legend half), whatever share of the page it had in print. */
+@media (max-width: 560px) {
+  .fulltext img { width: 100% !important; }
+  .fulltext figure > figure:not(:has(> figcaption)) img { width: 50% !important; }
+}
+
+/* Notes under tables and figures, in small type. */
+.floatnotes, .tablenotes, .figurenotes { order: 2; font-size: 0.85em; line-height: 1.5; color: var(--muted); margin: 0.5em 0 1.6em; }
+.floatnotes p, .tablenotes p, .figurenotes p { margin: 0 0 0.4em; }
+.floatnotes em, .tablenotes em, .figurenotes em { color: var(--ink); }
+
+/* Tables of numbers: a wide table extends past the text column on both sides, up to the window's width, and scrolls only beyond that. */
+.fulltext table { display: block; overflow-x: auto; border-collapse: collapse; font-size: 0.85em; margin: 1.2em 0 0.4em;
+  width: max-content; max-width: calc(100vw - 2rem); position: relative; left: 50%; transform: translateX(-50%);
+  border-top: 1px solid var(--muted); border-bottom: 1px solid var(--muted); }
+.fulltext caption, .fulltext .tcaption { text-align: left; font-weight: 600; padding-bottom: 0.4em; font-size: 1.1em; }
+.fulltext .tcaption { font-size: 0.935em; margin: 1.6em 0 0.2em; }  /* the same size as a caption inside a table, whose font is 0.85em */
+/* On a phone the caption stays in view and wraps while its table scrolls beneath it. */
+@media (max-width: 560px) { .fulltext caption { position: sticky; left: 0; max-width: calc(100vw - 2.5rem); white-space: normal; } }
+.fulltext thead { border-bottom: 1px solid var(--muted); }
+.fulltext th, .fulltext td { padding: 0.15em 0.6em; white-space: nowrap; font-weight: normal; }
+/* Tables of text (definitions): the column's width, text wrapping in its cells. */
+.fulltext table.wrap { display: table; width: 100%; max-width: 100%; left: auto; transform: none; }
+.fulltext table.wrap th, .fulltext table.wrap td { white-space: normal; vertical-align: top; }
+/* On a phone, a text table that cannot wrap narrow enough scrolls in its own box. */
+@media (max-width: 560px) { .fulltext table.wrap { display: block; overflow-x: auto; } }
+
+/* Equations: display style in every line of an aligned equation, as LaTeX sets it; a wide one scrolls in its own box. */
+.fulltext math[display="block"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; margin: 0.8em 0; padding-bottom: 2px; }
+.fulltext math[display="block"] mtd { math-style: normal; padding-left: 0; padding-right: 0; }  /* no gap at the alignment point, before "=" */
+/* A one-number equation: the formula (scrolling if wide) and its number at the column's right edge, always in view. */
+.fulltext .eq { display: flex; align-items: center; gap: 1em; margin: 0.8em 0; }
+.fulltext .eq math[display="block"] { flex: 1 1 auto; min-width: 0; margin: 0; }
+.fulltext .eqno { flex: none; }
+/* On a phone, a long inline formula scrolls in its own box rather than widening the page. */
+@media (max-width: 560px) {
+  .fulltext math:not([display="block"]) { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+}
+
+/* References and endnotes; long addresses may break, so nothing widens a phone's screen. */
+.fulltext #refs { font-size: 0.9em; }
+.fulltext #refs > div { margin-bottom: 0.5em; padding-left: 1.5em; text-indent: -1.5em; }
+.fulltext .footnotes { font-size: 0.88em; color: var(--muted); }
+.fulltext .footnotes h2 { color: var(--ink); }
+.fulltext { overflow-wrap: break-word; }
+.fulltext a { overflow-wrap: anywhere; }
+
+/* The publisher's notice, in the footer. */
+.site-footer .ft-note { margin: 0 0 0.6em; }

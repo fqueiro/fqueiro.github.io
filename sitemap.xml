@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
+    <loc>https://fqueiro.github.io/cv.html</loc>
+    <lastmod>2026-12-14T15:55:03.341Z</lastmod>
+  </url>
+  <url>
     <loc>https://fqueiro.github.io/index.html</loc>
-    <lastmod>2026-12-13T20:42:33.887Z</lastmod>
+    <lastmod>2026-12-14T15:55:13.637Z</lastmod>
+  </url>
+  <url>
+    <loc>https://fqueiro.github.io/fulltext/entrepreneurial-human-capital.html</loc>
+  </url>
+  <url>
+    <loc>https://fqueiro.github.io/fulltext/fiscal-policy-credit-supply.html</loc>
   </url>
 </urlset>

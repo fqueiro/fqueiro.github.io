@@ -4,7 +4,8 @@
   --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --size: 17px;
   --leading: 1.6;
-  --measure: 44rem;
+  --measure: 660px;  /* the text column: about 83 characters a line, as in the REStud's own HTML */
+  --gutter: clamp(20px, 4vw, 48px);
   --portrait: 132px;
   --bg: #ffffff;
   --ink: #18191b;
@@ -38,10 +39,11 @@ body {
   font-kerning: normal;
 }
 
+/* The margins sit outside the text column, so a wider screen never narrows the text. */
 .page {
-  max-width: var(--measure);
+  max-width: calc(var(--measure) + 2 * var(--gutter));
   margin: 0 auto;
-  padding: clamp(32px, 7vw, 72px) max(20px, 4vw) 40px;
+  padding: clamp(32px, 7vw, 72px) var(--gutter) 40px;
 }
 
 a {
@@ -124,6 +126,20 @@ h2 {
 .abstract[open] { flex-basis: 100%; }
 .abstract[open] summary::before { content: "\2212\00a0"; }
 .abstract p { margin: 0.45em 0 0.2em; color: var(--ink); line-height: var(--leading); }
+
+/* The CV page: entries with their dates at the right */
+.cv .back { margin: 0 0 1.2em; font-size: 0.94em; }
+.cv-contact { margin: 0; color: var(--muted); font-size: 0.94em; line-height: 1.5; }
+.cv h2 { font-size: 1.12rem; margin: 2em 0 0.7em; }
+.cv ul { list-style: none; padding: 0; margin: 0; }
+.cv section p { margin: 0 0 0.5em; }
+.dated li { display: flex; justify-content: space-between; gap: 1.2em; margin-bottom: 0.25em; }
+.dated li.sub { padding-left: 1.2em; }
+.dated .when { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.plain li { margin-bottom: 0.25em; }
+.cv-items li { margin-bottom: 0.9em; color: var(--muted); font-size: 0.97em; line-height: 1.45; }
+.cv-title, .cv-title a { color: var(--ink); font-weight: 600; }
+.cv-items cite { font-style: italic; color: var(--ink); }
 
 /* Footer */
 .site-footer {
